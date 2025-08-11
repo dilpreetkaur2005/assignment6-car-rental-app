@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cars List - Car Rental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.6/dist/full.css" rel="stylesheet" />
+</head>
+<body class="bg-base-200 min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar bg-base-100 shadow-md mb-6">
+    <div class="flex-1 px-4">
+      <a href="/cars" class="btn btn-ghost normal-case text-xl font-bold">Car Rental</a>
+    </div>
+    <div class="flex-none pr-4 flex items-center space-x-4">
+      <span class="text-sm font-semibold">Logged in as: <%= currentUser ? currentUser.email : 'Guest' %></span>
+      <a href="/logout" class="btn btn-error btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl mb-6 font-bold">Available Cars</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% cars.forEach(car => { %>
+        <div class="card bg-base-100 shadow-lg">
+          <figure>
+            <img src="<%= car.imageUrl %>" alt="<%= car.model %>" class="w-full h-48 object-cover" />
+          </figure>
+          <div class="card-body">
+            <h2 class="card-title"><%= car.model %></h2>
+
+            <% if (!car.rentedBy) { %>
+              <a href="/cars/<%= car._id %>/book" class="btn btn-primary btn-sm mt-4">BOOK CAR</a>
+
+            <% } else if (car.rentedBy && car.rentedBy._id.toString() === userId) { %>
+              <p>Return Date: <strong><%= car.returnDate %></strong></p>
+
+              <form action="/cars/<%= car._id %>/return" method="POST" class="mt-4">
+                <button type="submit" class="btn btn-warning btn-sm">RETURN</button>
+              </form>
+
+            <% } else { %>
+              <p class="text-red-500 font-semibold">Unavailable until <%= car.returnDate %></p>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</body>
+</html>

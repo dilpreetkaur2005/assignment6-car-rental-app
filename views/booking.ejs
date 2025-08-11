@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Car - <%= car.model %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.6/dist/full.css" rel="stylesheet" />
+</head>
+<body class="bg-base-200 flex items-center justify-center min-h-screen">
+  <div class="card w-96 bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title justify-center mb-4">Book <%= car.model %></h2>
+
+      <% if (error) { %>
+        <div class="alert alert-error mb-4">
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <form action="/cars/<%= car._id %>/book" method="POST" class="form-control space-y-4">
+        <label for="returnDate" class="font-semibold">Return Date:</label>
+        <input
+          type="date"
+          id="returnDate"
+          name="returnDate"
+          class="input input-bordered"
+          required
+        />
+        <button type="submit" class="btn btn-primary w-full">Book Car</button>
+      </form>
+
+      <a href="/cars" class="btn btn-ghost mt-4">Back to Cars List</a>
+    </div>
+  </div>
+</body>
+</html>
